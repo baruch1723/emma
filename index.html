@@ -309,6 +309,27 @@ body { margin: 0; }
     </div>
   </div>
 
+  <section class="band" id="before-after" style="border-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Before and after</span>
+        <h2>Twenty seconds of shaking</h2>
+        <p class="lead">The same four-storey frame, before the earthquake and after it. Drag across the picture to compare.</p>
+      </div>
+      <figure class="pic" style="margin:0 0 1rem; max-width:60rem">
+        <div class="compare" id="compare-frame" style="--cut: 50%">
+          <img src="assets/frame-before.jpg" alt="Simulated four-storey concrete frame before the earthquake, 16 people inside shown in green" width="1920" height="1080" loading="lazy">
+          <img class="after" src="assets/frame-after.jpg" alt="The same frame after 20 seconds of shaking: it has come down into a pile of rubble, the people inside shown in red" width="1920" height="1080" loading="lazy">
+          <div class="divider" aria-hidden="true"></div>
+          <span class="tag l">BEFORE</span>
+          <span class="tag r">AFTER 20 s &middot; 0.72 g</span>
+          <input type="range" min="0" max="100" value="50" aria-label="Drag to compare the building before and after the earthquake">
+        </div>
+        <figcaption>EMMA's 0.72 g run in its transparent view: 3,246 of the 3,247 pieces came down. Of the 16 people inside, 12 were killed, 3 critically injured and 1 seriously injured. People are coloured by injury.</figcaption>
+      </figure>
+    </div>
+  </section>
+
   <section class="band" id="events" style="border-top:0">
     <div class="wrap">
       <div class="section-head">
@@ -520,18 +541,19 @@ body { margin: 0; }
   document.getElementById('qr-close').focus();
 })();
 (function () {
-  var box = document.getElementById('compare');
-  var range = document.getElementById('compare-range');
-  if (!box || !range) return;
-  var tagL = box.querySelector('.tag.l'), tagR = box.querySelector('.tag.r');
-  function set(v) {
-    box.style.setProperty('--cut', v + '%');
-    // A label stays only while its side of the picture is showing.
-    if (tagL) tagL.style.opacity = v < 18 ? 0 : 1;
-    if (tagR) tagR.style.opacity = v > 82 ? 0 : 1;
-  }
-  range.addEventListener('input', function () { set(range.value); });
-  set(range.value);
+  document.querySelectorAll('.compare').forEach(function (box) {
+    var range = box.querySelector('input[type="range"]');
+    if (!range) return;
+    var tagL = box.querySelector('.tag.l'), tagR = box.querySelector('.tag.r');
+    function set(v) {
+      box.style.setProperty('--cut', v + '%');
+      // A label stays only while its side of the picture is showing.
+      if (tagL) tagL.style.opacity = v < 18 ? 0 : 1;
+      if (tagR) tagR.style.opacity = v > 82 ? 0 : 1;
+    }
+    range.addEventListener('input', function () { set(range.value); });
+    set(range.value);
+  });
 })();
 (function () {
   var vids = document.querySelectorAll('video.autoplay');
